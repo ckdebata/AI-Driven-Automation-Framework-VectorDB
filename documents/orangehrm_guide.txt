@@ -1,0 +1,30 @@
+# OrangeHRM Web Automation Guide
+
+## Login Page Elements
+- Username Input: name="username", placeholder="Username", type=text
+- Password Input: name="password", placeholder="Password", type=password  
+- Login Button: button with text "Login", class="orangehrm-login-button"
+
+## Dashboard Navigation
+After successful login, the dashboard displays navigation tabs:
+- Admin: Links to admin panel for user management
+- PIM: Personnel Information Management module
+- Leave: Leave management module
+- Time: Time tracking module
+- Recruitment: Job recruitment module
+- My Info: Employee profile information
+- Performance: Performance management
+- Dashboard: Main dashboard view
+
+## Element Selection Strategy
+1. For input fields, use name attribute: [name='username']
+2. For buttons, use text-based selector: button:has-text('Login')
+3. For navigation links, use text selector: a:has-text('Admin')
+4. Alternative: Use placeholder for inputs: [placeholder='Password']
+5. Always prefer semantic attributes (name, placeholder) over class selectors
+
+## Common Patterns
+- Form fields use "oxd-input" class
+- Buttons use "oxd-button" with variants: --medium, --main
+- Navigation uses anchor tags with semantic text
+- Dynamic content may require wait_for_load_state("networkidle")

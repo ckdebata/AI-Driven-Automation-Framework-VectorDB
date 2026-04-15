@@ -1,0 +1,32 @@
+# Web Automation Best Practices
+
+## Waiting Strategies
+- Use wait_for_load_state("networkidle") after page navigation
+- Wait 1-2 seconds between UI interactions
+- Always wait for dynamic content to load before element extraction
+
+## Element Locator Selection
+CSS selectors are preferred over XPath in Playwright:
+- Attribute selector: [name='value']
+- Text selector: :has-text('text')
+- ID selector: #id
+- Class selector: .classname
+- Compound: button.primary:has-text('Submit')
+
+## Error Handling
+- Implement retry logic with exponential backoff
+- Log all interactions for debugging
+- Store page state before critical actions
+- Validate action success using assertions
+
+## Performance Optimization
+1. Cache page content when possible
+2. Use relative selectors instead of absolute paths
+3. Minimize page waits through proper architecture
+4. Batch related actions together
+
+## Debugging
+- Always capture page HTML after failures
+- Use screenshot utilities for visual debugging
+- Log element attributes and selectors
+- Verify element is visible and enabled before interaction
